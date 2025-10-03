@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Sistema de Entregas</title>
+  <link rel="stylesheet" href="css/inicio.css" />
+</head>
+<body>
+
+  <!-- Tela Inicial -->
+  <header>
+    <h1>Painel de Entregas</h1>
+    <button id="novaEntregaBtn">+ Nova Entrega</button>
+  </header>
+
+  <main>
+    <div class="dashboard">
+      <div class="card"><h2 id="total">0</h2><p>Total de Entregas</p></div>
+      <div class="card"><h2 id="pendentes">0</h2><p>Pendentes</p></div>
+      <div class="card"><h2 id="notificados">0</h2><p>Notificados</p></div>
+      <div class="card"><h2 id="retirados">0</h2><p>Retirados</p></div>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="filtroNome" placeholder="Buscar por morador ou descrição...">
+      <select id="filtroStatus">
+        <option value="">Todos os Status</option>
+        <option value="pendente">Pendente</option>
+        <option value="notificado">Notificado</option>
+        <option value="retirado">Retirado</option>
+      </select>
+      <input type="text" id="filtroApto" placeholder="Filtrar por apartamento...">
+    </div>
+
+    <div class="entregas" id="listaEntregas"></div>
+  </main>
+
+  <!-- Modal de Nova Entrega -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Registrar Nova Entrega</h2>
+        <p>Preencha os dados da entrega com atenção</p>
+        <button class="close-btn" id="closeModal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="novaEntregaForm">
+        <div class="form-section">
+          <h3>Informações do Destinatário</h3>
+          <div class="form-group">
+            <label for="aptoInput">Número do Apartamento *</label>
+            <input id="aptoInput" name="apto" type="text" placeholder="Ex: 101, 205A, 1504" required>
+          </div>
+          <div class="form-group">
+            <label for="moradorInput">Nome do Morador *</label>
+            <input id="moradorInput" name="morador" type="text" placeholder="Nome completo do morador" required>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Detalhes da Entrega</h3>
+          <div class="delivery-type" id="deliveryType">
+            <button type="button" class="tipo ativo">Encomenda</button>
+            <button type="button" class="tipo">Correspondência</button>
+            <button type="button" class="tipo">Medicamento</button>
+            <button type="button" class="tipo">Alimentação</button>
+            <button type="button" class="tipo">Documento</button>
+          </div>
+
+          <div class="form-group">
+            <label for="remetenteInput">Remetente/Empresa *</label>
+            <input id="remetenteInput" name="remetente" type="text" placeholder="Ex: Amazon, Correios, iFood" required>
+          </div>
+          <div class="form-group">
+            <label for="descricaoInput">Descrição da Entrega *</label>
+            <input id="descricaoInput" name="descricao" type="text" placeholder="Ex: Caixa pequena, Envelope, Sacola" required>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Observações Adicionais</h3>
+          <textarea id="observacoesInput" name="observacoes" placeholder="Informações importantes sobre a entrega (frágil, urgente, refrigerado, etc.)"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="cancelar" id="closeModal2">Cancelar</button>
+          <button type="submit" class="confirmar">Registrar Entrega</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/inicio.js"></script>
+</body>
+</html>
